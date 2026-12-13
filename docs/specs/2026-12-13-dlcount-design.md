@@ -12,9 +12,9 @@ Getting a package's download count means knowing each registry's API, its limits
 
 ## Goals
 
-1. `downloads(link)` returns `{ source, name, count, period }` for a GitHub, crates.io, npm, JitPack, pub.dev and PyPI link. Criterion: one test per source against a stubbed `fetch`, and one live run per source that returns a number.
+1. `downloads(link)` returns `{ source, name, count, period }` for a GitHub, crates.io, npm, JitPack, pub.dev, PyPI and Flathub link. Criterion: one test per source against a stubbed `fetch`, and one live run per source that returns a number.
 2. `downloads(input, { source })` accepts a plain name, and lets `jitpack` or `github` be applied to a link of the other. Criterion: tests for a plain name per source, for a GitHub link with `source: "jitpack"`, and for an error when link and source cannot go together.
-3. `period` is `"all-time"` for github, crates and npm, `"180-days"` for pypi, `"month"` for jitpack and pub. Criterion: asserted in each source's test.
+3. `period` is `"all-time"` for github, crates, npm and flathub, `"180-days"` for pypi, `"month"` for jitpack and pub. Criterion: asserted in each source's test.
 4. npm counts are a real all-time sum. Criterion: a test shows consecutive windows of at most 365 days from 2015-01-10 to today with no gap or overlap, and that their counts are added.
 5. GitHub counts cover every page of releases and skip drafts, checksum files and signature files. Criterion: a test with more than 100 releases, a draft, and a `.sha256` asset.
 6. Failures throw `DlcountError` with a `code` of `bad-input`, `not-found`, `rate-limited` or `source-failed`, never a made-up number. Criterion: a test per code, including GitHub's 403 with no remaining requests.
@@ -23,7 +23,7 @@ Getting a package's download count means knowing each registry's API, its limits
 
 ## Non-goals
 
-- A plugin system or any way for users to register sources. The user chose six built-in sources.
+- A plugin system or any way for users to register sources. Sources are built in. The user chose six, then added Flathub.
 - winget, Homebrew and Maven Central. Installers hosted on GitHub are already in the GitHub count.
 - Several packages in one call, caching, retries, history, badges, a hosted service.
 - Changing rizukirr-web to use this package. That is a later change in that repo.
@@ -34,7 +34,7 @@ Getting a package's download count means knowing each registry's API, its limits
 Run limits: at most 3 verify rounds, at most $0 on paid runs
 
 - No runtime dependencies. Dev dependencies are `typescript` and `@types/node` only. Tests use `node:test`.
-- TypeScript, ES modules, Node 22.18 or later, MIT, author rizukirr, repository `github.com/rizukirr/dlcount`.
+- TypeScript, ES modules, Node 26 or later, MIT, author rizukirr, repository `github.com/rizukirr/dlcount`.
 - Commits carry no co-author line.
 - The library never reads environment variables. Only the command reads `GITHUB_TOKEN`. The token is sent only to `api.github.com` and never appears in output or errors.
 - Names are validated per source and encoded before they go into a URL.
@@ -47,7 +47,7 @@ One table of sources in one package. Each entry has the hosts it recognises, a f
 Public interface:
 
 ```ts
-export type Source = "github" | "crates" | "npm" | "jitpack" | "pub" | "pypi"
+export type Source = "github" | "crates" | "npm" | "jitpack" | "pub" | "pypi" | "flathub"
 export type Period = "all-time" | "180-days" | "month"
 export interface DownloadCount { source: Source; name: string; count: number; period: Period }
 export interface Options { source?: Source; token?: string; fetch?: typeof fetch }
@@ -68,6 +68,7 @@ Source behaviour, checked against the live APIs on 2026-12-13:
 - npm cuts a long range short without an error, so the count is summed from windows of at most 365 days, requested in parallel, starting 2015-01-10.
 - JitPack answers 0 for a repo that does not exist. dlcount returns that 0, and the README says a JitPack 0 can also mean a wrong name.
 - PyPI comes from pypistats.org with mirrors left out. It keeps 180 days.
+- Flathub reports `installs_total`, which covers Flathub only. Its links can start with a language, such as `/en/apps/<id>`.
 - GitHub allows 60 requests an hour without a token. The rate-limit error says to pass one.
 - Each request times out after 15 seconds.
 
@@ -81,7 +82,7 @@ The user's answers: longest period per source, library plus a small command, six
 
 ## Testing
 
-`node --test` with a stubbed `fetch` passed through `options.fetch`, so the suite needs no network. One live script covers the six sources and is run by hand, not by the suite. The tarball check is run once at the end.
+`node --test` with a stubbed `fetch` passed through `options.fetch`, so the suite needs no network. One live script covers the seven sources and is run by hand, not by the suite. The tarball check is run once at the end.
 
 ## Open questions
 

@@ -36,6 +36,8 @@ const simple: { source: Source; link: string; name: string; body: unknown; url: 
     body: { downloadCount30Days: 7 }, url: "https://pub.dev/api/packages/libmuslim/score" },
   { source: "pypi", link: "https://pypi.org/project/My_Pkg.x/", name: "my-pkg-x", period: "180-days",
     body: { data: [{ downloads: 3 }, { downloads: 4 }] }, url: "https://pypistats.org/api/packages/my-pkg-x/overall?mirrors=false" },
+  { source: "flathub", link: "https://flathub.org/en/apps/org.a.b-c", name: "org.a.b-c", period: "all-time",
+    body: { installs_total: 7, installs_last_month: 1 }, url: "https://flathub.org/api/v2/stats/org.a.b-c" },
 ]
 
 for (const { source, link, name, body, url, period } of simple) {
@@ -118,6 +120,8 @@ test("bad input never reaches the network", async () => {
   await fails("https://npmjs.com/package/%zz", { fetch }, "bad-input", /Not a valid link/)
   await fails("https://jitpack.io/", { fetch }, "bad-input")
   await fails("https://jitpack.io/#com.gitlab.a/b", { source: "github", fetch }, "bad-input")
+  await fails("https://flathub.org/en/apps", { fetch }, "bad-input")
+  await fails("https://flathub.org/apps/category/game", { fetch }, "bad-input")
   await fails("a/..", { source: "github", fetch }, "bad-input")
   await fails("a/b?c", { source: "github", fetch }, "bad-input")
   assert.equal(calls.length, 0)

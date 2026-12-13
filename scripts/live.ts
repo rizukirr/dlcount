@@ -8,6 +8,7 @@ const links = [
   "https://jitpack.io/#rizukirr/audx-android",
   "https://pub.dev/packages/libmuslim",
   "https://pypi.org/project/mmcli-dl",
+  "https://flathub.org/en/apps/io.github.rizukirr.apic",
 ]
 
 for (const link of links) {

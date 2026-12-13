@@ -16,7 +16,7 @@ await downloads("square/okhttp", { source: "github" })
 await downloads("https://github.com/rizukirr/audx-android", { source: "jitpack" })
 ```
 
-It needs Node 22.18 or later and has no dependencies.
+It needs Node 26 or later and has no dependencies.
 
 ## Sources
 
@@ -27,12 +27,14 @@ Each source returns the longest period it offers. Counts with different periods 
 | `github` | `https://github.com/user/repo` | `all-time` |
 | `crates` | `https://crates.io/crates/name` | `all-time` |
 | `npm` | `https://www.npmjs.com/package/name` | `all-time`, from 10 January 2015 |
+| `flathub` | `https://flathub.org/apps/app.id` | `all-time` |
 | `pypi` | `https://pypi.org/project/name` | `180-days` |
 | `jitpack` | `https://jitpack.io/#user/repo` | `month` |
 | `pub` | `https://pub.dev/packages/name` | `month` |
 
 - GitHub counts are release asset downloads. Checksum and signature files are left out. They include installs by tools that fetch from GitHub releases, such as winget when the installer is hosted there.
 - JitPack answers 0 for a repo it does not know, so a JitPack 0 can also mean a wrong name.
+- Flathub counts are installs from Flathub only, not from other Flatpak repos.
 - PyPI counts come from pypistats.org and leave out mirrors.
 
 ## Options

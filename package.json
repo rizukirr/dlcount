@@ -1,13 +1,13 @@
 {
   "name": "dlcount",
   "version": "0.1.0",
-  "description": "Get a package's download count from its link: GitHub releases, crates.io, npm, JitPack, pub.dev and PyPI.",
-  "keywords": ["downloads", "download-count", "npm", "crates", "pypi", "jitpack", "pub", "github-releases"],
+  "description": "Get a package's download count from its link: GitHub releases, crates.io, npm, JitPack, pub.dev, PyPI and Flathub.",
+  "keywords": ["downloads", "download-count", "npm", "crates", "pypi", "jitpack", "pub", "github-releases", "flathub"],
   "type": "module",
   "license": "MIT",
   "author": { "name": "rizukirr", "url": "https://github.com/rizukirr" },
   "repository": { "type": "git", "url": "git+https://github.com/rizukirr/dlcount.git" },
-  "engines": { "node": ">=22.18" },
+  "engines": { "node": ">=26" },
   "files": ["dist"],
   "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
   "bin": { "dlcount": "dist/cli.js" },
@@ -18,5 +18,5 @@
     "prepack": "npm run build",
     "prepublishOnly": "npm test"
   },
-  "devDependencies": { "@types/node": "22.20.8", "typescript": "7.0.2" }
+  "devDependencies": { "@types/node": "26.6.12", "typescript": "7.0.2" }
 }

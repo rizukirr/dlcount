@@ -4,7 +4,7 @@ import { downloads, type Source } from "./index.ts"
 
 const HELP = `Usage: dlcount <link or name> [--source <name>] [--json]
 
-  --source   github, crates, npm, jitpack, pub or pypi. Needed for a plain name.
+  --source   github, crates, npm, jitpack, pub, pypi or flathub. Needed for a plain name.
   --json     print { source, name, count, period }
   --help     show this help
 

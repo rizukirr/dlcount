@@ -1,4 +1,4 @@
-export type Source = "github" | "crates" | "npm" | "jitpack" | "pub" | "pypi"
+export type Source = "github" | "crates" | "npm" | "jitpack" | "pub" | "pypi" | "flathub"
 export type Period = "all-time" | "180-days" | "month"
 export type ErrorCode = "bad-input" | "not-found" | "rate-limited" | "source-failed"
 
@@ -120,6 +120,14 @@ const SOURCES: Record<Source, Entry> = {
       const body = await get(`https://pypistats.org/api/packages/${encodePath(name)}/overall?mirrors=false`)
       return sum(body.data as { downloads: number }[], (row) => row.downloads)
     },
+  },
+  flathub: {
+    host: "flathub.org",
+    period: "all-time",
+    valid: /^[\w-]+(\.[\w-]+)+$/,
+    // Links can carry a language first, such as /en/apps/<id>.
+    fromLink: (path) => (path.includes("apps") ? path[path.indexOf("apps") + 1] : undefined),
+    count: async (name, get) => (await get(`https://flathub.org/api/v2/stats/${encodePath(name)}`)).installs_total,
   },
 }
 

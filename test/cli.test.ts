@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { spawnSync } from "node:child_process"
 import { test } from "node:test"
+import { fileURLToPath } from "node:url"
 
 // Replaces fetch inside the command, so these tests need no network.
 // The count is 1234 without a token and 1 when the token arrives as GitHub expects it.
@@ -10,7 +11,7 @@ const STUB = `data:text/javascript,${encodeURIComponent(`
 `)}`
 
 function run(args: string[], token = "") {
-  const cli = new URL("../src/cli.ts", import.meta.url).pathname
+  const cli = fileURLToPath(new URL("../src/cli.ts", import.meta.url))
   const { status, stdout, stderr } = spawnSync(process.execPath, ["--import", STUB, cli, ...args], {
     encoding: "utf8",
     env: { ...process.env, GITHUB_TOKEN: token },

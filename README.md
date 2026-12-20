@@ -52,10 +52,48 @@ A failed call throws `DlcountError` with a `code`: `bad-input`, `not-found`, `ra
 ## Command
 
 ```sh
-dlcount <link or name> [--source <name>] [--json]
+dlcount <link or name> [--source <name>] [--json] [--save [--file <path>]]
+dlcount stats [--file <path>]
 ```
 
 It reads a GitHub token from `GITHUB_TOKEN`, prints errors to stderr and exits 1 on failure.
+
+## History and growth
+
+`--save` adds the count to `~/.config/dlcount/history.csv`, on every platform. `--file` picks another file. Nothing is saved without `--save`.
+
+```sh
+dlcount https://crates.io/crates/serde --save
+dlcount stats
+```
+
+`stats` compares the last two days that have a save and shows what each package gained, its average per day, its growth as a percentage and its trend. A trend is steady when it changed by 10% or less. For all-time totals the trend compares daily averages, so it needs saves on three days. Days are UTC, and the last save of a day is the one used.
+
+PyPI, JitPack and pub.dev count only recent downloads, so they get their own table. Their change shows whether recent downloads rise or fall, not how many new downloads there were.
+
+dlcount does not run by itself. To save once a day, add a line like this with `crontab -e`:
+
+```
+0 9 * * * npx dlcount https://crates.io/crates/serde --save
+```
+
+Cron may not find `npx` when Node comes from a version manager. Use its full path then.
+
+The file has one row per save, with the time in UTC:
+
+```csv
+saved_at,source,name,count,period
+2026-12-20T09:00:00.000Z,npm,react,123456,all-time
+```
+
+In code, pass a result and a file to `save`:
+
+```ts
+import { downloads } from "dlcount"
+import { save } from "dlcount/history"
+
+await save(await downloads("https://crates.io/crates/serde"), "history.csv")
+```
 
 ## License
 

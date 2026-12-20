@@ -9,7 +9,10 @@
   "repository": { "type": "git", "url": "git+https://github.com/rizukirr/dlcount.git" },
   "engines": { "node": ">=26" },
   "files": ["dist"],
-  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./history": { "types": "./dist/history.d.ts", "default": "./dist/history.js" }
+  },
   "bin": { "dlcount": "dist/cli.js" },
   "scripts": {
     "build": "tsc",

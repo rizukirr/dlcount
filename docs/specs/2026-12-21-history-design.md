@@ -1,7 +1,7 @@
 ---
 title: history
 date: 2026-12-21
-status: draft
+status: approved
 ---
 
 # history: Design
